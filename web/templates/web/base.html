@@ -1,0 +1,188 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Solutions</title>
+
+<link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+<style>
+html { scroll-behavior:smooth }
+</style>
+</head>
+
+<body class="text-white">
+
+<!-- GLOBAL BACKGROUND -->
+<div class="fixed inset-0 -z-50 bg-gradient-to-br from-indigo-950 via-black to-purple-950"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- NAV -->
+<nav class="fixed w-full top-0 z-50">
+<div id="nav-inner" class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center bg-black/40 backdrop-blur rounded-b-xl">
+
+<a href="/" id="nav-logo" class="flex items-center gap-2">
+
+<img src="{% static 'images/logo.png' %}"
+     class="h-8 md:h-10 object-contain"/>
+
+</a>
+
+
+<div class="space-x-8 hidden md:block">
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'services' %}">Services</a>
+<a href="{% url 'all_projects' %}">Portfolio</a>
+<a href="{% url 'contact' %}">Contact</a>
+</div>
+
+</div>
+</nav>
+
+<main class="relative z-10 pt-20">
+
+{% block content %}
+{% endblock %}
+
+</main>
+
+<!-- PREMIUM IMAGE FOOTER -->
+<footer class="relative text-white">
+
+<!-- Background -->
+
+<div class="relative max-w-7xl mx-auto px-6 py-5">
+
+<!-- TOP GRID -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+
+<!-- BRAND -->
+<div>
+<img src="{% static 'images/logo.png' %}" class="h-12 mb-4">
+<p class="text-gray-400 text-sm leading-relaxed max-w-xs">
+Premium event experiences blending creativity, technology & precision.
+</p>
+
+<!-- Social -->
+<div class="flex gap-4 mt-6 text-xl">
+<a href="#" class="hover:text-indigo-400 transition">🌐</a>
+<a href="#" class="hover:text-indigo-400 transition">📘</a>
+<a href="#" class="hover:text-indigo-400 transition">📸</a>
+<a href="#" class="hover:text-indigo-400 transition">💬</a>
+</div>
+</div>
+
+<!-- COMPANY -->
+<div>
+<h4 class="font-semibold mb-4">Company</h4>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a href="#about" class="hover:text-white">About Us</a></li>
+<li><a href="#services" class="hover:text-white">Services</a></li>
+<li><a href="#portfolio" class="hover:text-white">Portfolio</a></li>
+<li><a href="#contact" class="hover:text-white">Contact</a></li>
+</ul>
+</div>
+
+<!-- SUPPORT -->
+<div>
+<h4 class="font-semibold mb-4">Support</h4>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a href="#" class="hover:text-white">FAQs</a></li>
+<li><a href="#" class="hover:text-white">Terms & Conditions</a></li>
+<li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+</ul>
+
+<div class="mt-6 text-sm text-gray-400">
+<p>📞 +91 XXXXX XXXXX</p>
+<p>✉ solutions@gmail.com</p>
+</div>
+</div>
+
+<!-- NEWSLETTER -->
+<div>
+<h4 class="font-semibold mb-4">Get Exclusive Updates</h4>
+
+<form method="POST" action="{% url 'newsletter' %}" class="flex overflow-hidden rounded-full bg-white/10 border border-white/20">
+{% csrf_token %}
+<input
+  type="email"
+  name="email"
+  placeholder="Enter your email"
+  class="bg-transparent px-5 py-3 w-full text-sm focus:outline-none"
+/>
+<button class="bg-indigo-600 px-6 py-3 text-sm font-medium hover:bg-indigo-700 transition">
+Subscribe
+</button>
+</form>
+
+<p class="text-xs text-gray-400 mt-4">
+Event insights • Offers • Announcements
+</p>
+</div>
+
+</div>
+
+<!-- DIVIDER -->
+<div class="border-t border-white/10 my-12"></div>
+
+<!-- BOTTOM -->
+<div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 gap-4">
+<p>© {{ year }} 4Tech Solutions. All rights reserved.</p>
+<p>Designed & Crafted with Precision</p>
+</div>
+
+</div>
+</footer>
+
+<script>
+gsap.timeline()
+.from(".hero-title",{y:80,opacity:0})
+.from(".hero-tag",{y:40,opacity:0},"-=.6")
+.from(".hero-sub",{y:40,opacity:0},"-=.5")
+.from(".hero-btn",{scale:.8,opacity:0});
+
+gsap.utils.toArray(".reveal").forEach(el=>{
+ gsap.from(el,{
+   y:60,opacity:0,
+   scrollTrigger:{trigger:el,start:"top 85%"}
+ })
+})
+
+gsap.to("#nav-inner",{
+ scrollTrigger:{start:"top -80"},
+ padding:"12px",
+ background:"rgba(0,0,0,.7)"
+})
+
+ScrollTrigger.create({
+  start: 80,
+  onEnter: () => {
+    gsap.to("#nav-inner", {
+      paddingTop: "12px",
+      paddingBottom: "12px",
+      backgroundColor: "rgba(0,0,0,0.75)",
+      backdropFilter: "blur(20px)",
+      duration: 0.3
+    });
+    gsap.to("#nav-logo", { scale: 0.85, duration: 0.3 });
+  },
+  onLeaveBack: () => {
+    gsap.to("#nav-inner", {
+      paddingTop: "24px",
+      paddingBottom: "24px",
+      backgroundColor: "rgba(0,0,0,0.4)",
+      backdropFilter: "blur(12px)",
+      duration: 0.3
+    });
+    gsap.to("#nav-logo", { scale: 1, duration: 0.3 });
+  }
+});
+</script>
+
+</body>
+</html>

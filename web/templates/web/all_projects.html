@@ -1,0 +1,35 @@
+{% extends "web/base.html" %}
+
+{% block content %}
+
+<section class="py-24">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<h2 class="text-center text-4xl font-bold mb-12">All Projects</h2>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+{% for project in projects %}
+<div class="rounded-2xl overflow-hidden border border-white/10">
+
+<div class="h-52 overflow-hidden">
+<img src="{{ project.image.url }}"
+     class="w-full h-full object-cover hover:scale-110 transition duration-500">
+</div>
+
+<div class="p-5 bg-black/40">
+<h3 class="font-semibold mb-1">{{ project.title }}</h3>
+<p class="text-sm text-gray-400">{{ project.description }}</p>
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}
