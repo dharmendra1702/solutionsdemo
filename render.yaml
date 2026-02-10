@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: four_tech
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn four_tech.wsgi:application"
